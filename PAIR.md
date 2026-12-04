@@ -22,7 +22,11 @@
 - **Roni** downloaded the script, ran it on her own machine to check that it works there too,
   and wrote this file (`PAIR.md`) and uploaded it from her GitHub account.
 
-## AI assistance
+## Homework 5 – Automatic collection on the course server
+- **Roni** copied the project to her home folder on the course server with `rsync`, connected with `ssh`, set up the `cron` line that runs `bin/collect.sh` every 30 minutes, and checked that new samples are saved.
+- **Noa** tested the login to the course server with her own user, wrote the "What broke and how we handled it" section in `README.md`, and added this section to `PAIR.md`.
+
+# AI assistance
 We used Claude to help prepare the collection commands and `collect.sh`, to analyse the fields of
 our samples, and to structure and check `SOURCE.md`. We ran all commands ourselves and checked the
 outputs. Each commit message also notes when we used Claude.
