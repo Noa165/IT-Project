@@ -26,7 +26,13 @@
 - **Roni** copied the project to her home folder on the course server with `rsync`, connected with `ssh`, set up the `cron` line that runs `bin/collect.sh` every 30 minutes, and checked that new samples are saved.
 - **Noa** tested the login to the course server with her own user, wrote the "What broke and how we handled it" section in `README.md`, and added this section to `PAIR.md`.
 
+## HomeWork 6 - Robust collect.sh
+- Noa updated bin/collect.sh: curl now uses --retry, --retry-delay, --max-time and a --user-agent with our project details. The script checks for HTTP 200 and valid JSON in a temp folder, and only then moves the file into raw/.
+- Roni pulled the new version on the course server, tested it, and checked collect.log to confirm cron still saves a sample every 30 minutes.
+- We reviewed the changes together.
+
 # AI assistance
 We used Claude to help prepare the collection commands and `collect.sh`, to analyse the fields of
 our samples, and to structure and check `SOURCE.md`. We ran all commands ourselves and checked the
 outputs. Each commit message also notes when we used Claude.
+
