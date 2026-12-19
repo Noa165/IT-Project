@@ -26,10 +26,15 @@
 - **Roni** copied the project to her home folder on the course server with `rsync`, connected with `ssh`, set up the `cron` line that runs `bin/collect.sh` every 30 minutes, and checked that new samples are saved.
 - **Noa** tested the login to the course server with her own user, wrote the "What broke and how we handled it" section in `README.md`, and added this section to `PAIR.md`.
 
-## HomeWork 6 - Robust collect.sh
+## Homework 6 - Robust collect.sh
 - Noa updated bin/collect.sh: curl now uses --retry, --retry-delay, --max-time and a --user-agent with our project details. The script checks for HTTP 200 and valid JSON in a temp folder, and only then moves the file into raw/.
 - Roni pulled the new version on the course server, tested it, and checked collect.log to confirm cron still saves a sample every 30 minutes.
 - We reviewed the changes together.
+
+## Homework 7 - normalise.sh and gaps.sh
+- Noa wrote bin/normalise.sh: it merges all samples in raw/ (.json and .json.gz) into data/dataset.csv using jq and sort, with the header line and the columns from SOURCE.md. Running it twice gives the same file (checked with md5sum).
+- Roni wrote bin/gaps.sh: it checks that there is a sample for every 30 minutes since the first automatic sample, and prints the missing ones.
+- Roni ran both scripts on the course server: dataset.csv has 178,159 rows (35 MB), and gaps.sh found 6 missing samples out of about 720.
 
 # AI assistance
 We used Claude to help prepare the collection commands and `collect.sh`, to analyse the fields of
