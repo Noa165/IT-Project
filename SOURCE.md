@@ -142,6 +142,22 @@ under the 500 MB limit. Our samples were all taken during the day; at night ther
 so the real numbers will probably be a little lower. If space runs short, we can lower the
 collection frequency to once an hour.
 
+## 7. The findings (`data/findings.json`)
+
+`analyse.sh` reads `data/dataset.csv` and saves the results in `data/findings.json`. We chose JSON
+because we will read it later in our HTML page, and each part of the file is ready to show as a
+table or a chart.
+
+| Part | What it shows | Research question |
+|---|---|---|
+| `summary` | Number of samples, first and last sample, average jams, alerts and long-term closures per sample | – |
+| `jams_by_hour_israel` | Average number of regular jams and average delay for each hour (Israel time) | When? |
+| `jams_by_weekday_israel` | The same for each day of the week | When? |
+| `top_streets` | The 10 streets that had a jam in the highest share of samples, with their average delay | Where? |
+| `alerts_by_type` | Average number of accidents, hazards, road closures and jam reports per sample | Why? |
+| `jams_by_alert_on_same_street` | Share of regular jams with an accident, hazard or closure on the same street at the same time, and the average delay in each case | Why? |
+
+Regular jams and long-term road closures (`delay_sec = -1`) are analysed separately (see section 4).
 **Note on our first sample.** The first manual sample (`raw/2026-11-16/1312.json`) is about
 407 KB, three times larger than the others. When we combined the two layers with `jq`, it wrote
 the JSON "pretty-printed", with spaces and line breaks. From the second sample on we use `jq -c`

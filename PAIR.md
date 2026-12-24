@@ -36,6 +36,13 @@
 - Roni wrote bin/gaps.sh: it checks that there is a sample for every 30 minutes since the first automatic sample, and prints the missing ones.
 - Roni ran both scripts on the course server: dataset.csv has 178,159 rows (35 MB), and gaps.sh found 6 missing samples out of about 720.
 
+## Homework 8 - analyse.sh
+- Noa wrote bin/analyse.sh: it reads data/dataset.csv with jq and saves our findings in data/findings.json (jams by hour and by day, the most congested streets, alerts by type, and jams with an alert on the same street).
+- Roni's home folder on the course server became read-only on 2026-12-20. Roni found the cause with df and mount, we reported it to the course staff, and Noa moved collection to her account until it was fixed. Roni then copied the samples back and ran gaps.sh, normalise.sh and analyse.sh on the server.
+- Main findings (838 samples, 2026-11-16 to 2026-12-24): the busiest hour is 16:00 Israel time (177 jams on average) and the longest delays are at 17:00 (247 seconds). La Guardia and Arlozorov have a jam in more than half of the samples. When there is an accident or a hazard on the same street, the average delay is about twice as long (about 400 seconds instead of 189). Most jams (93%) happen with no alert on the street.
+- Open question: there are fewer jams at 07:00 (30) than at 06:00 (69). We will check if this comes from missing samples at that hour.
+- We reviewed the findings together.
+
 # AI assistance
 We used Claude to help prepare the collection commands and `collect.sh`, to analyse the fields of
 our samples, and to structure and check `SOURCE.md`. We ran all commands ourselves and checked the
